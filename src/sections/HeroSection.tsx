@@ -1,4 +1,5 @@
 import { siteData } from '../data/content';
+import Messengers from '../components/Messengers';
 
 interface HeroSectionProps {
   onOpenModal: () => void;
@@ -56,33 +57,14 @@ function ContactCard({ onOpenModal }: { onOpenModal: () => void }) {
       <div className="text-center mb-4">
         <a
           href={siteData.phoneLink}
-          className="text-[15px] font-semibold"
-          style={{ color: 'var(--sage-deep)', fontFamily: "'Fraunces', serif" }}
+          className="text-[17px] font-bold"
+          style={{ color: '#111611', fontFamily: "'Fraunces', serif" }}
         >
           {siteData.phone}
         </a>
       </div>
 
-      <div className="flex items-center justify-center gap-3">
-        <a
-          href={siteData.telegram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-semibold px-4 py-2 rounded-full border transition-colors duration-200 hover:border-[var(--sage)] hover:bg-[var(--paper)]"
-          style={{ color: 'var(--sage-deep)', borderColor: 'var(--line)' }}
-        >
-          Telegram
-        </a>
-        <a
-          href={siteData.max}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs font-semibold px-4 py-2 rounded-full border transition-colors duration-200 hover:border-[var(--sage)] hover:bg-[var(--paper)]"
-          style={{ color: 'var(--sage-deep)', borderColor: 'var(--line)' }}
-        >
-          MAX
-        </a>
-      </div>
+      <Messengers size="md" className="justify-center" />
     </div>
   );
 }
@@ -117,7 +99,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
                 color: 'var(--sage-deep)',
               }}
             >
-              Гуманное усыпление и кремация животных — дома, спокойно, с заботой
+              Гуманное усыпление животных — дома, спокойно, с заботой
             </h1>
 
             <p className="text-lg mb-8 max-w-[560px]" style={{ color: 'var(--ink-soft)' }}>
@@ -181,7 +163,7 @@ export default function HeroSection({ onOpenModal }: HeroSectionProps) {
           </div>
 
           {/* Contact Card - Desktop only */}
-          <div className="flex-shrink-0 w-[300px] pt-4">
+          <div className="hidden lg:block flex-shrink-0 w-[300px] pt-4">
             <ContactCard onOpenModal={onOpenModal} />
           </div>
         </div>
