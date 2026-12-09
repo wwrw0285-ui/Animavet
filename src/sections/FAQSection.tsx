@@ -15,7 +15,7 @@ function FAQItem({ q, a, isOpen, onClick }: { q: string; a: string; isOpen: bool
   );
 }
 
-export default function FAQSection() {
+export default function FAQSection({ items = faqData }: { items?: { q: string; a: string }[] }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
@@ -27,7 +27,7 @@ export default function FAQSection() {
         </div>
 
         <div className="max-w-[820px]">
-          {faqData.map((item, i) => (
+          {items.map((item, i) => (
             <FAQItem
               key={i}
               q={item.q}

@@ -1,5 +1,7 @@
 import Logo from '../components/Logo';
 import { footerLinks, siteData } from '../data/content';
+import { servicePages } from '../data/pages';
+import { goToSection } from '../lib/nav';
 
 export default function Footer() {
   return (
@@ -29,15 +31,25 @@ export default function Footer() {
               {footerLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={'/' + link.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    document.querySelector(link.href)?.scrollIntoView({ behavior: 'smooth' });
+                    goToSection(link.href);
                   }}
                   className="transition-colors duration-200 hover:text-white"
                   style={{ color: '#B9C2AA' }}
                 >
                   {link.label}
+                </a>
+              ))}
+              {servicePages.map((p) => (
+                <a
+                  key={p.slug}
+                  href={`/${p.slug}/`}
+                  className="transition-colors duration-200 hover:text-white"
+                  style={{ color: '#B9C2AA' }}
+                >
+                  {p.name}
                 </a>
               ))}
             </div>
