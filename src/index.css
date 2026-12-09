@@ -68,7 +68,8 @@
 
   * { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 130px; }
+  @media (min-width: 1024px) { html { scroll-padding-top: 96px; } }
 
   body {
     margin: 0;
