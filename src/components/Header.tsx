@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import Logo from './Logo';
 import Messengers from './Messengers';
 import { navLinks, siteData } from '../data/content';
+import { goToSection, isHomePath } from '../lib/nav';
 
 interface HeaderProps {
   onOpenModal: () => void;
@@ -28,8 +29,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
 
   const handleNavClick = (href: string) => {
     setMenuOpen(false);
-    const el = document.querySelector(href);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    goToSection(href);
   };
 
   return (
@@ -48,7 +48,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
         <div className="container">
           <div className="flex items-center justify-between py-4 gap-4 md:gap-6">
             {/* Logo */}
-            <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>
+            <a href="/" aria-label="AnimaVet — на главную" onClick={(e) => { if (isHomePath()) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>
               <Logo />
             </a>
 
@@ -57,7 +57,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
               {navLinks.map((link) => (
                 <a
                   key={link.href}
-                  href={link.href}
+                  href={'/' + link.href}
                   onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
                   className="text-sm font-semibold whitespace-nowrap transition-colors duration-200 hover:text-[var(--sage-deep)]"
                   style={{ color: 'var(--ink-soft)' }}
@@ -171,7 +171,7 @@ export default function Header({ onOpenModal }: HeaderProps) {
           {navLinks.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={'/' + link.href}
               onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
             >
               {link.label}
